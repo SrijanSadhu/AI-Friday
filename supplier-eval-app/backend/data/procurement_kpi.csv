@@ -1,0 +1,51 @@
+PO_ID,Supplier,Order_Date,Delivery_Date,Item_Category,Order_Status,Quantity,Unit_Price,Negotiated_Price,Defective_Units,Compliance
+PO-00003,Alpha_Inc,2024-01-07,2024-01-22,Electronics,Delivered,500,173.42,162.86,9,Yes
+PO-00011,Alpha_Inc,2024-01-12,2024-01-27,Electronics,Delivered,1000,376.68,381.63,20,Yes
+PO-00045,Beta_Metals,2024-01-26,2024-02-06,Raw Materials,Delivered,100,230.43,237.39,5,Yes
+PO-00031,Beta_Metals,2024-02-22,2024-03-02,Raw Materials,Delivered,250,26.82,25.95,11,Yes
+PO-00025,Alpha_Inc,2024-03-11,2024-03-23,Electronics,Delivered,200,204.87,212.85,1,Yes
+PO-00020,Alpha_Inc,2024-04-21,2024-05-10,Electronics,Delivered,750,74.39,70.72,28,Yes
+PO-00039,Beta_Metals,2024-04-21,2024-04-29,Raw Materials,Delivered,300,221.01,233.27,17,Yes
+PO-00010,Alpha_Inc,2024-04-22,2024-05-11,Electronics,Delivered,500,300.22,292.73,19,Yes
+PO-00033,Beta_Metals,2024-05-31,2024-06-13,Raw Materials,Delivered,300,450.0,467.39,18,Yes
+PO-00046,Beta_Metals,2024-05-31,2024-06-19,Raw Materials,Delivered,100,390.32,377.75,4,No
+PO-00030,Beta_Metals,2024-06-08,2024-06-21,Raw Materials,Delivered,300,105.78,107.89,13,No
+PO-00035,Beta_Metals,2024-06-15,2024-06-30,Raw Materials,Partially Delivered,500,17.27,17.85,25,Yes
+PO-00007,Alpha_Inc,2024-06-16,2024-06-22,Electronics,Delivered,1000,113.71,110.53,6,Yes
+PO-00044,Beta_Metals,2024-06-22,2024-07-04,Raw Materials,Delivered,300,51.23,54.37,13,Yes
+PO-00043,Beta_Metals,2024-08-03,2024-08-14,Raw Materials,Delivered,300,235.17,236.25,19,No
+PO-00002,Alpha_Inc,2024-08-26,2024-09-13,Electronics,Delivered,200,359.43,367.99,5,Yes
+PO-00036,Beta_Metals,2024-09-11,2024-10-01,Raw Materials,Delivered,100,194.36,186.59,6,Yes
+PO-00012,Alpha_Inc,2024-09-26,2024-10-10,Electronics,Partially Delivered,1000,456.75,478.27,23,Yes
+PO-00008,Alpha_Inc,2024-10-01,2024-10-20,Electronics,Delivered,300,110.25,110.47,3,Yes
+PO-00049,Beta_Metals,2024-10-08,2024-10-15,Raw Materials,Delivered,200,139.5,139.35,9,Yes
+PO-00038,Beta_Metals,2024-10-12,2024-10-25,Raw Materials,Delivered,1000,168.92,162.66,69,Yes
+PO-00037,Beta_Metals,2024-11-08,,Raw Materials,Pending,200,16.71,16.5,9,Yes
+PO-00014,Alpha_Inc,2024-11-10,2024-12-05,Electronics,Delivered,100,47.4,47.57,3,Yes
+PO-00016,Alpha_Inc,2024-11-15,2024-11-23,Electronics,Delivered,300,221.86,223.6,2,Yes
+PO-00041,Beta_Metals,2024-12-04,2024-12-18,Raw Materials,Delivered,100,361.28,362.99,5,Yes
+PO-00004,Alpha_Inc,2024-12-18,2025-01-04,Electronics,Delivered,750,270.43,288.49,11,Yes
+PO-00028,Beta_Metals,2024-12-23,,Raw Materials,Cancelled,300,146.07,149.71,0,Yes
+PO-00034,Beta_Metals,2024-12-28,,Raw Materials,Pending,500,487.05,518.72,34,Yes
+PO-00005,Alpha_Inc,2025-01-05,2025-01-12,Electronics,Delivered,50,332.33,346.81,2,Yes
+PO-00013,Alpha_Inc,2025-01-17,2025-02-06,Electronics,Delivered,1000,459.65,470.23,38,Yes
+PO-00022,Alpha_Inc,2025-02-14,,Electronics,Cancelled,50,492.73,484.8,0,Yes
+PO-00019,Alpha_Inc,2025-03-09,2025-03-17,Electronics,Delivered,50,338.32,363.71,2,Yes
+PO-00023,Alpha_Inc,2025-03-09,2025-03-20,Electronics,Delivered,1000,332.63,337.03,39,Yes
+PO-00006,Alpha_Inc,2025-04-09,2025-04-16,Electronics,Delivered,300,180.86,187.84,3,Yes
+PO-00047,Beta_Metals,2025-04-12,2025-05-01,Raw Materials,Delivered,1000,494.01,524.25,60,Yes
+PO-00027,Beta_Metals,2025-04-13,2025-04-21,Raw Materials,Delivered,100,9.61,10.23,4,Yes
+PO-00015,Alpha_Inc,2025-05-01,2025-06-06,Electronics,Partially Delivered,1000,436.85,441.02,31,Yes
+PO-00009,Alpha_Inc,2025-07-05,2025-07-14,Electronics,Delivered,500,184.19,200.17,4,Yes
+PO-00024,Alpha_Inc,2025-07-09,2025-07-19,Electronics,Delivered,50,294.17,301.54,1,Yes
+PO-00048,Beta_Metals,2025-07-15,2025-07-28,Raw Materials,Delivered,750,227.78,249.56,40,Yes
+PO-00021,Alpha_Inc,2025-07-17,2025-07-29,Electronics,Delivered,1000,418.83,454.11,22,Yes
+PO-00032,Beta_Metals,2025-07-18,2025-07-27,Raw Materials,Delivered,100,42.25,47.03,6,Yes
+PO-00017,Alpha_Inc,2025-07-21,2025-08-08,Electronics,Delivered,100,355.38,344.81,1,Yes
+PO-00042,Beta_Metals,2025-07-21,2025-08-04,Raw Materials,Delivered,500,340.27,379.81,32,Yes
+PO-00001,Alpha_Inc,2025-10-16,2025-10-23,Electronics,Delivered,200,115.49,122.72,1,Yes
+PO-00029,Beta_Metals,2025-10-31,2025-11-09,Raw Materials,Delivered,1000,153.19,168.57,66,Yes
+PO-00026,Beta_Metals,2025-11-04,2025-11-16,Raw Materials,Delivered,250,106.11,117.57,10,Yes
+PO-00018,Alpha_Inc,2025-11-16,2025-12-04,Electronics,Delivered,750,125.28,129.26,6,Yes
+PO-00050,Beta_Metals,2025-12-24,2026-01-04,Raw Materials,Delivered,300,273.59,294.26,15,Yes
+PO-00040,Beta_Metals,2025-12-26,2026-01-06,Raw Materials,Delivered,1000,344.99,395.24,37,Yes

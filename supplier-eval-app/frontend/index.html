@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplier Evaluation Console</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  // Chart.js is required for the dashboard charts. Corporate/offline networks
+  // often block one or more CDNs, which is what causes a silent
+  // "Chart is not defined" error later in app.js. This loader tries several
+  // sources in order, falls back to a local copy if you've downloaded one
+  // into /frontend (see README "Charts not loading" section), and shows a
+  // clear on-page message instead of failing silently if none work.
+  var CHART_JS_SOURCES = [
+    'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js',
+    'https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js',
+    'https://unpkg.com/chart.js@4.4.4/dist/chart.umd.min.js',
+    'chart.umd.min.js', // optional local copy -- see README
+  ];
+
+  function loadChartJS(i) {
+    if (i >= CHART_JS_SOURCES.length) {
+      window.__chartJsFailed = true;
+      startApp();
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = CHART_JS_SOURCES[i];
+    s.onload = startApp;
+    s.onerror = function () { loadChartJS(i + 1); };
+    document.head.appendChild(s);
+  }
+
+  function startApp() {
+    if (window.__appStarted) return;
+    window.__appStarted = true;
+    var s = document.createElement('script');
+    s.src = 'app.js';
+    document.body.appendChild(s);
+  }
+
+  loadChartJS(0);
+</script>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <h1>Supplier Evaluation Console</h1>
+    <span class="tag">MANUFACTURING PROCUREMENT</span>
+  </div>
+  <div class="meta" id="header-meta">DATASET: procurement_kpi.csv (seed)</div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-label">Supplier Manifest</div>
+    <div id="supplier-list"></div>
+
+    <div class="upload-section">
+      <div class="sidebar-label">Upload Your Own Dataset</div>
+      <p class="upload-hint">CSV with columns: Supplier, Order_Date, Delivery_Date, Item_Category, Order_Status, Quantity, Unit_Price, Negotiated_Price, Defective_Units, Compliance</p>
+      <input type="file" id="csv-file-input" accept=".csv" />
+      <button class="secondary" id="upload-btn" style="width:100%; margin-top:8px;">Upload &amp; Analyze</button>
+      <div id="upload-status" class="upload-status"></div>
+      <div id="upload-supplier-list"></div>
+      <button class="secondary" id="clear-upload-btn" style="width:100%; margin-top:8px; display:none;">Clear Uploaded Data</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div id="empty-state" class="empty-state">Select a supplier from the manifest to load its scorecard.</div>
+
+    <div id="content" style="display:none;">
+
+      <div class="section-title" id="supplier-heading">Scorecard</div>
+      <div class="kpi-strip" id="kpi-strip"></div>
+
+      <div class="section-title">Performance Trends</div>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="label">On-time vs. late deliveries</div>
+          <div class="chart-container">
+          <canvas id="chart-delivery"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="label">Defect rate — good vs. defective units</div>
+          <div class="chart-container">
+          <canvas id="chart-defect"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-container">
+          <div class="label">Avg negotiated price ($) by period</div>
+          <canvas id="chart-price"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Recent Purchase Orders</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PO ID</th><th>Order Date</th><th>Delivery Date</th><th>Category</th>
+              <th>Status</th><th>Qty</th><th>Negotiated Price</th><th>Defects</th><th>Compliance</th>
+            </tr>
+          </thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+
+      <div class="section-title">AI Report Generator</div>
+      <div class="report-panel">
+        <div class="report-controls">
+          <div class="field" style="flex:1;">
+            <label for="extra-context">Additional context (optional)</label>
+            <textarea id="extra-context" placeholder="e.g. This supplier is up for contract renewal next quarter. Focus on renegotiation leverage."></textarea>
+          </div>
+          <div class="field">
+            <label for="tone">Tone</label>
+            <select id="tone">
+              <option value="professional">Professional</option>
+              <option value="concise">Concise / bullet-first</option>
+              <option value="executive">Executive summary for leadership</option>
+            </select>
+          </div>
+          <div class="field">
+            <button class="primary" id="generate-btn">Generate Report</button>
+          </div>
+          <div class="field">
+            <button class="secondary" id="pdf-btn" disabled>Download PDF</button>
+          </div>
+        </div>
+        <div class="report-output" id="report-output">
+          <div class="empty-state">No report generated yet for this supplier.</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
